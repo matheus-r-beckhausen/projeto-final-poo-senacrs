@@ -1,8 +1,8 @@
 import pkgutil, importlib
-from projeto_final_poo_senacrs.cartas.monstro import Monstro
-import projeto_final_poo_senacrs.cartas.monstros
+from cartas.monstro import Monstro
+import cartas.monstros
 
-for info in pkgutil.iter_modules(projeto_final_poo_senacrs.cartas.monstros.__path__):
+for info in pkgutil.iter_modules(cartas.monstros.__path__):
     importlib.import_module("cartas.monstros." + info.name)
 
 
@@ -12,8 +12,14 @@ def carregar_tipos_monstros():
         monstros[monstro.__name__] = monstro
     return monstros
 
-def listar_tipos(self):
+def listar_tipos():
     nomes = {}
-    for tecnico, classe in self._tipos_veiculos.items():
+    for tecnico, classe in carregar_tipos_monstros().items():
         nomes[tecnico] = getattr(classe, "NOME", tecnico)
     return nomes
+
+
+
+
+
+

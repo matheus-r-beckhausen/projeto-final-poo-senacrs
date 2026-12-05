@@ -1,10 +1,10 @@
-from projeto_final_poo_senacrs.campo import Campo
-from projeto_final_poo_senacrs.catalogo import montar_deck
+from campo import Campo
+from catalogo import montar_deck
+from abc import ABC, abstractmethod
 
 
 
-
-class Jogador():
+class Jogador(ABC):
     def __init__(self, nome, vida=4000):
         self.__nome = nome
         self.__vida_maxima = vida
@@ -18,6 +18,10 @@ class Jogador():
     @property
     def vida(self):
         return self.__vida
+
+    @property
+    def vida_maxima(self):
+        return self.__vida_maxima
 
     @property
     def nome(self):
@@ -55,9 +59,23 @@ class Jogador():
             self.__vida = self.__vida_maxima
         else:
             self.__vida += valor
+        return True
 
+    
+    @abstractmethod
+    def escolher_carta(self, partida):
+        pass
 
-    def escolher_acao(self):
+    @abstractmethod
+    def escolher_ataque(self, partida):
+        pass
+
+    @abstractmethod
+    def escolher_carta_para_bonus(self):
+        pass
+
+    @abstractmethod
+    def usar_armadilha(self, partida, atacante):
         pass
 
 

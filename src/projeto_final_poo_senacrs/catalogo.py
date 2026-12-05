@@ -1,7 +1,12 @@
-from projeto_final_poo_senacrs.deck import Deck
-from projeto_final_poo_senacrs.cartas.magia import Magia
-from projeto_final_poo_senacrs.cartas.armadilha import Armadilha
-from projeto_final_poo_senacrs.cartas.tipos_monstros import carregar_tipos_monstros
+from cartas.efeitos.cura import Cura
+from cartas.efeitos.contra_ataque import ContraAtaque
+from cartas.efeitos.cancelar_ataque import CancelarAtaque
+from cartas.efeitos.bonus_ataque import BonusAtaque
+from cartas.efeitos.comprar_carta import ComprarCarta
+from deck import Deck
+from cartas.magia import Magia
+from cartas.armadilha import Armadilha
+from cartas.tipos_monstros import carregar_tipos_monstros
 
 MONSTROS = [
     ("Demonio", "Vampiro", 400),
@@ -28,9 +33,8 @@ MONSTROS = [
 ]
 
 
-MAGIAS = ["Poção de Cura", "Poção de Cura", "Lâmina Flamejante", "Lâmina Flamejante", "Pote da ganância"]
-
-ARMADILHAS = ["Escudo Refletor", "Contra Ataque", "Escudo Refletor", "Contra Ataque"]
+MAGIAS = [("Poção de Cura", Cura, 300), ("Lâmina Flamejante", BonusAtaque, 200), ("Poção de Cura", Cura, 300), ("Lâmina Flamejante", BonusAtaque, 200), ("Pote da ganância", ComprarCarta, 1)]
+ARMADILHAS = [("Escudo Refletor", CancelarAtaque), ("Contra Ataque", ContraAtaque), ("Escudo Refletor", CancelarAtaque), ("Contra Ataque", ContraAtaque)]
 
 
 
@@ -42,12 +46,12 @@ def montar_deck():
         monstro = classe(nome, atk)
         cartas.append(monstro)
 
-    for nome in MAGIAS:
-        magia = Magia(nome, None)
+    for nome, efeito, valor in MAGIAS:
+        magia = Magia(nome, efeito(valor))
         cartas.append(magia)
 
-    for nome in ARMADILHAS:
-        armadilha = Armadilha(nome, None, None)
+    for nome, efeito in ARMADILHAS:
+        armadilha = Armadilha(nome, efeito())
         cartas.append(armadilha)
     
     return Deck(cartas)

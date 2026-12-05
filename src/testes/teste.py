@@ -1,10 +1,73 @@
-from projeto_final_poo_senacrs.cartas.monstros.zumbi import Zumbi
-from projeto_final_poo_senacrs.cartas.monstros.demonio import Demonio
-from projeto_final_poo_senacrs.cartas.monstros.fada import Fada
-from projeto_final_poo_senacrs.cartas.magia import Magia
-from projeto_final_poo_senacrs.cartas.armadilha import Armadilha
-from projeto_final_poo_senacrs.jogador import Jogador
-from projeto_final_poo_senacrs.deck import Deck
+import unittest
+from jogadores.jogador_humano import JogadorHumano
+from partida import Partida
+from cartas.monstros.demonio import Demonio
+from cartas.tipos_monstros import listar_tipos
+
+
+class TesteJogador(unittest.TestCase):
+
+    def test_dano_diminui_a_vida(self):
+        jogador = JogadorHumano("Ana")
+        jogador.receber_dano(1500)
+        self.assertEqual(jogador.vida, 2500)
+
+    def test_vida_nao_fica_negativa(self):
+        jogador = JogadorHumano("Ana")
+        jogador.receber_dano(5000)
+        self.assertEqual(jogador.vida, 0)
+
+    def test_cura_nao_passa_do_maximo(self):
+        jogador = JogadorHumano("Ana")
+        jogador.curar(10000)
+        self.assertEqual(jogador.vida, 4000)
+
+
+
+
+
+
+class TestePartida(unittest.TestCase):
+
+    def teste_inicio_partida(self):
+        jogador1 = JogadorHumano("Ana")
+        jogador2 = JogadorHumano("Clara")
+        partida = Partida(jogador1, jogador2)
+        partida.executar_turno()
+        self.assertEqual(len(partida.jogador_rodada.cartas_mao), 5)
+        self.assertEqual(len(partida.adversario_rodada.cartas_mao), 5)
+
+    def teste_combate(self):
+        jogador1 = JogadorHumano("Ana")
+        jogador2 = JogadorHumano("Clara")
+        carta1 = Demonio("Vampiro", 400)
+        carta2 = Demonio("Cavaleiro Negro", 500)
+        partida = Partida(jogador1, jogador2)
+        partida.executar_turno()
+        partida.executar_turno()
+        partida.executar_turno()
+        partida.combate(carta1, carta2)
+        partida.combate(carta1)
+        
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+
+
+
+print(listar_tipos())
+
+
+
+# from cartas.monstros.zumbi import Zumbi
+# from cartas.monstros.demonio import Demonio
+# from cartas.monstros.fada import Fada
+# from cartas.magia import Magia
+# from cartas.armadilha import Armadilha
+# from jogador import Jogador
+# from deck import Deck
 
 
 
@@ -12,43 +75,43 @@ from projeto_final_poo_senacrs.deck import Deck
 
 
 
-jogador1 = Jogador("Matheus")
+# jogador1 = Jogador("Matheus")
 
-jogador2 = Jogador("teste")
-
-
-
-for i in range(5):
-    jogador1.comprar_carta()
-
-print(jogador1.cartas_mao)
-print(jogador1.qt_cartas_deck())
-print(jogador2.qt_cartas_deck())
-
-print()
-jogador2.comprar_carta()
-jogador1.cartas_mao[0].receber_bonus(500)
-print(jogador1.cartas_mao[0].descricao())
-print(jogador2.cartas_mao[0].descricao())
-
-print()
-print(jogador1.campo.magias_armadilhas_no_campo)
-print(jogador1.campo.monstros_no_campo)
-jogador1.jogar_carta(jogador1.cartas_mao[0])
-print(jogador1.campo.magias_armadilhas_no_campo)
-print(jogador1.campo.monstros_no_campo)
+# jogador2 = Jogador("teste")
 
 
-print()
-print(jogador1.vida)
-jogador1.receber_dano(500)
-print(jogador1.vida)
-jogador1.curar(500)
-print(jogador1.vida)
-jogador1.curar(500)
-print(jogador1.vida)
-jogador1.receber_dano(5000)
-print(jogador1.vida)
+
+# for i in range(5):
+#     jogador1.comprar_carta()
+
+# print(jogador1.cartas_mao)
+# print(jogador1.qt_cartas_deck())
+# print(jogador2.qt_cartas_deck())
+
+# print()
+# jogador2.comprar_carta()
+# jogador1.cartas_mao[0].receber_bonus(500)
+# print(jogador1.cartas_mao[0].descricao())
+# print(jogador2.cartas_mao[0].descricao())
+
+# print()
+# print(jogador1.campo.magias_armadilhas_no_campo)
+# print(jogador1.campo.monstros_no_campo)
+# jogador1.jogar_carta(jogador1.cartas_mao[0])
+# print(jogador1.campo.magias_armadilhas_no_campo)
+# print(jogador1.campo.monstros_no_campo)
+
+
+# print()
+# print(jogador1.vida)
+# jogador1.receber_dano(500)
+# print(jogador1.vida)
+# jogador1.curar(500)
+# print(jogador1.vida)
+# jogador1.curar(500)
+# print(jogador1.vida)
+# jogador1.receber_dano(5000)
+# print(jogador1.vida)
 
 
 

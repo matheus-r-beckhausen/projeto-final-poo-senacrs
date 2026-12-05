@@ -1,4 +1,4 @@
-from projeto_final_poo_senacrs.cartas.monstro import Monstro
+from cartas.monstro import Monstro
 
 class Demonio(Monstro):
     def __init__(self, nome, ataque):

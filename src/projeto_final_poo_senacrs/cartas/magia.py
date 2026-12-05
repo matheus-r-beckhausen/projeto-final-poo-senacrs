@@ -1,4 +1,4 @@
-from projeto_final_poo_senacrs.carta import Carta
+from carta import Carta
 
 
 
@@ -7,12 +7,16 @@ class Magia(Carta):
         super().__init__(nome)
         self.__efeito = efeito
 
-    def descricao(self):
-        return f"Carta Magia de nome {self.nome} com efeito ..."
+    @property
+    def efeito(self):
+        return self.__efeito
 
-    def ativar(self, carta_alvo):
-        pass
+    def descricao(self):
+        return f"Carta Magia de nome {self.nome} com efeito {self.__efeito.descricao()}"
 
     def jogar(self, jogador):
-        jogador.mandar_para_cemiterio(self)
-        return True
+        resposta = self.__efeito.aplicar(jogador)
+        if resposta:
+            jogador.mandar_para_cemiterio(self)
+            return True
+        return False

@@ -1,18 +1,18 @@
-from projeto_final_poo_senacrs.carta import Carta
+from carta import Carta
 
 
 
 class Armadilha(Carta):
-    def __init__(self, nome, efeito, gatilho):
+    def __init__(self, nome, efeito):
         super().__init__(nome)
         self.__efeito = efeito
-        self.__gatilho = gatilho
+
 
     def descricao(self):
-        return f"Carta Armadilha de nome {self.nome} com efeito ... e gatilho ..."
+        return f"Carta Armadilha de nome {self.nome} com efeito {self.__efeito.descricao()}"
 
-    def ativar(self):
-        pass
+    def ativar(self, dono, adversario, atacante):
+        self.__efeito.aplicar(dono, adversario, atacante)
 
     def jogar(self, jogador):
         return jogador.campo.colocar_carta_armadilha(self)

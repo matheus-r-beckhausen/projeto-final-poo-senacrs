@@ -1,5 +1,5 @@
 from abc import abstractmethod
-from projeto_final_poo_senacrs.carta import Carta
+from carta import Carta
 
 
 
@@ -33,10 +33,6 @@ class Monstro(Carta):
 
     def descricao(self):
         return f"Carta Monstro de nome {self.nome} e tipo {self.tipo()} com {self.ataque} de ataque total"
-
-
-    def atacar(self, carta_inimiga, adversario):
-        pass
 
     @abstractmethod
     def tipo(self):
