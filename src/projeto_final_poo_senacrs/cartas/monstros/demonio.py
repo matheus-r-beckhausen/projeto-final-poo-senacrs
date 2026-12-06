@@ -15,7 +15,7 @@ class Demonio(Monstro):
 
 
     def tipo(self):
-        return "Demonônio"
+        return "Demônio"
 
     def remover_todo_bonus(self):
         super().remover_todo_bonus()

@@ -12,6 +12,11 @@ class Partida():
         self.__cartas_que_atacaram = []
         self.__monstro_jogado = False
 
+
+    @property
+    def jogador1(self):
+        return self.__jogador1
+
     @property
     def rodada(self):
         return self.__rodada
@@ -19,6 +24,14 @@ class Partida():
     @property
     def vencedor(self):
         return self.__vencedor
+
+    @property
+    def monstro_jogado(self):
+        return self.__monstro_jogado
+
+    @property
+    def cartas_que_atacaram(self):
+        return self.__cartas_que_atacaram[:]
 
 
     def iniciar(self):
